@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="wwwroot\manage\vendors\**" />
+    <Content Remove="wwwroot\manage\vendors\**" />
+    <EmbeddedResource Remove="wwwroot\manage\vendors\**" />
+    <None Remove="wwwroot\manage\vendors\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Areas\Manage\Data\" />
+    <Folder Include="Areas\Manage\Models\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="wwwroot\assets\css\.DS_Store" />
+    <None Include="wwwroot\assets\fonts\.DS_Store" />
+    <None Include="wwwroot\assets\img\.DS_Store" />
+    <None Include="wwwroot\assets\img\bg\.DS_Store" />
+    <None Include="wwwroot\assets\img\blog\.DS_Store" />
+    <None Include="wwwroot\assets\img\footer\.DS_Store" />
+    <None Include="wwwroot\assets\img\gallery\.DS_Store" />
+    <None Include="wwwroot\assets\img\hero\.DS_Store" />
+    <None Include="wwwroot\assets\img\icon\.DS_Store" />
+    <None Include="wwwroot\assets\img\ilustration\.DS_Store" />
+    <None Include="wwwroot\assets\img\logo\.DS_Store" />
+    <None Include="wwwroot\assets\img\media\.DS_Store" />
+    <None Include="wwwroot\assets\img\page-title\.DS_Store" />
+    <None Include="wwwroot\assets\img\product\.DS_Store" />
+    <None Include="wwwroot\assets\img\shape\.DS_Store" />
+    <None Include="wwwroot\assets\img\team\.DS_Store" />
+    <None Include="wwwroot\assets\js\.DS_Store" />
+    <None Include="wwwroot\manage\fonts\.DS_Store" />
+    <None Include="wwwroot\manage\fonts\Roboto\.DS_Store" />
+    <None Include="wwwroot\manage\images\.DS_Store" />
+    <None Include="wwwroot\manage\images\auth\.DS_Store" />
+    <None Include="wwwroot\manage\images\faces\.DS_Store" />
+    <None Include="wwwroot\manage\js\.DS_Store" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.23" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Core\PetCareManagement.Application\PetCareManagement.Application.csproj" />
+  </ItemGroup>
+
+</Project>

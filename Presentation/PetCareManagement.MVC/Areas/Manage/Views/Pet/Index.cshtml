@@ -1,0 +1,118 @@
+﻿@using PetCareManagement.Domain.Entities
+@model PetIndexVM
+@{
+    int count = 0;
+}
+
+<div class="row">
+    <div class="col-lg-12 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="card-title">Pets</h4>
+                    @if (!Model.IsArchived)
+                    {
+                        <a asp-action="Create" class="btn btn-success">Create Pet</a>
+                    }
+                </div>
+
+                <ul class="nav nav-tabs mb-3">
+                    <li class="nav-item">
+                        <a class="nav-link @(!Model.IsArchived ? "active" : "")"
+                           asp-action="Index" asp-route-archived="false">Active</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(Model.IsArchived ? "active" : "")"
+                           asp-action="Index" asp-route-archived="true">Archived</a>
+                    </li>
+                </ul>
+
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Age</th>
+                                <th>Gender</th>
+                                <th>Species</th>
+                                <th>Breed</th>
+                                <th>Status</th>
+                                <th>Settings</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var pet in Model.Pets)
+                            {
+                                count++;
+                                <tr>
+                                    <td>@count</td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(pet.Image))
+                                        {
+                                            <img src="@pet.Image" width="50" height="50"
+                                                 style="object-fit:cover; border-radius:4px;" />
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">—</span>
+                                        }
+                                    </td>
+                                    <td>@pet.Name</td>
+                                    <td>@pet.Age</td>
+                                    <td>@(pet.Gender ? "Male" : "Female")</td>
+                                    <td>@pet.PetSpeciesName</td>
+                                    <td>@(pet.PetBreedName ?? "—")</td>
+                                    <td>
+                                        <span class="badge @(pet.PetStatus == PetStatus.Available ? "bg-success" : "bg-secondary")">
+                                            @pet.PetStatus
+                                        </span>
+                                    </td>
+                                    <td>
+                                        @if (!Model.IsArchived)
+                                        {
+                                            <a asp-action="Details" asp-route-id="@pet.Id"
+                                               class="btn btn-primary btn-sm">
+                                                <i class="mdi mdi-open-in-new"></i>
+                                            </a>
+                                            <a asp-action="Edit" asp-route-id="@pet.Id"
+                                               class="btn btn-warning btn-sm">
+                                                <i class="mdi mdi-pencil"></i>
+                                            </a>
+                                            <form asp-action="SoftDelete" asp-route-id="@pet.Id"
+                                                  method="post" class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                <button class="btn btn-danger btn-sm">
+                                                    <i class="mdi mdi-archive"></i>
+                                                </button>
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            <form asp-action="Restore" asp-route-id="@pet.Id"
+                                                  method="post" class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                <button class="btn btn-success btn-sm">
+                                                    <i class="mdi mdi-restore"></i>
+                                                </button>
+                                            </form>
+                                            <form asp-action="Delete" asp-route-id="@pet.Id"
+                                                  method="post" class="d-inline"
+                                                  onsubmit="return confirm('Are you sure you want to permanently delete this pet?')">
+                                                @Html.AntiForgeryToken()
+                                                <button class="btn btn-danger btn-sm">
+                                                    <i class="mdi mdi-delete-forever"></i>
+                                                </button>
+                                            </form>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

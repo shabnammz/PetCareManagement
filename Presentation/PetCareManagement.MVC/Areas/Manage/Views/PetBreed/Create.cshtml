@@ -1,0 +1,34 @@
+﻿@model BreedCreateVM
+
+<div class="row">
+    <div class="col-12 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Create Breed</h4>
+                <form class="forms-sample" asp-action="Create" method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="form-group">
+                        <label asp-for="Name">Name</label>
+                        <input asp-for="Name" class="form-control" placeholder="Breed name" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                    <div class="form-group mt-3">
+                        <label asp-for="PetSpeciesId">Species</label>
+                        <select asp-for="PetSpeciesId" asp-items="Model.Species" class="form-select">
+                            <option value="">— Select —</option>
+                        </select>
+                        <span asp-validation-for="PetSpeciesId" class="text-danger"></span>
+                    </div>
+                    <button type="submit" class="btn btn-outline-primary me-2 mt-3">Submit</button>
+                    <a asp-action="Index" class="btn btn-light mt-3">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

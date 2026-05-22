@@ -1,0 +1,35 @@
+﻿@model SpeciesDetailsVM
+
+<div class="row">
+    <div class="col-12 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Species Details</h4>
+
+                <div class="d-flex align-items-center gap-4 mb-4">
+                    @if (!string.IsNullOrEmpty(Model.PetIcon))
+                    {
+                        <img src="@Model.PetIcon" width="100" height="100"
+                             class="rounded border" style="object-fit:cover;" />
+                    }
+                    <div>
+                        <h3>@Model.Name</h3>
+                        <small class="text-muted">Created: @Model.CreatedAt.ToString("dd.MM.yyyy")</small>
+                    </div>
+                </div>
+
+                <dl class="row">
+                    <dt class="col-sm-3">Pet Count</dt>
+                    <dd class="col-sm-9">@Model.PetCount</dd>
+                    <dt class="col-sm-3">Breed Count</dt>
+                    <dd class="col-sm-9">@Model.BreedCount</dd>
+                    <dt class="col-sm-3">Product Count</dt>
+                    <dd class="col-sm-9">@Model.ProductCount</dd>
+                </dl>
+
+                <a asp-action="Index" class="btn btn-light">Back</a>
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+            </div>
+        </div>
+    </div>
+</div>

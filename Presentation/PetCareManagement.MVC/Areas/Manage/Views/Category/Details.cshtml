@@ -1,0 +1,35 @@
+﻿@model CategoryDetailsVM
+
+<div class="row">
+    <div class="col-12 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Category Details</h4>
+                <div class="form-group">
+                    <label>Name</label>
+                    <input value="@Model.Name" disabled class="form-control" />
+                </div>
+                <div style="display:flex; flex-wrap:wrap; column-gap:25px; row-gap:30px; margin:50px 0; justify-content:space-evenly;">
+                    @if (Model.Products is not null)
+                    {
+                        foreach (var product in Model.Products)
+                        {
+                            <div class="card" style="width:18rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title">@product.Name</h5>
+                                    <p class="card-text">@product.Price.ToString("0.00") ₼</p>
+                                    <a asp-area="Manage"
+                                       asp-controller="Product"
+                                       asp-action="Details"
+                                       asp-route-id="@product.Id"
+                                       class="btn btn-outline-success">Go to product</a>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+                <a asp-action="Index" class="btn btn-light">Back</a>
+            </div>
+        </div>
+    </div>
+</div>

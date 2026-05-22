@@ -1,0 +1,604 @@
+﻿@* <main>
+	<!-- auth-section start -->
+	<section class="auth-section pt-80 pb-140" style="margin-top:150px;">
+		<div class="container">
+			<div class="row justify-content-center">
+				<div class="col-lg-8">
+					<div class="auth-wrapper">
+						<!-- Tabs Navigation -->
+						<div class="auth-tabs">
+							<button class="auth-tab-btn active" data-tab="login">
+								<i class="bi bi-box-arrow-in-right me-2"></i>Login
+							</button>
+							<button class="auth-tab-btn" data-tab="register">
+								<i class="bi bi-person-plus me-2"></i>Register
+							</button>
+						</div>
+
+						<!-- Content -->
+						<div class="auth-content">
+							<!-- LOGIN FORM -->
+							<form id="loginForm" class="auth-form active">
+								<h2 class="auth-title">Welcome Back</h2>
+								<p class="auth-subtitle">Sign in to your account to continue</p>
+
+								<div class="form-group">
+									<label for="login-email">Email Address</label>
+									<input type="email" id="login-email" placeholder="Enter your email" required>
+								</div>
+
+								<div class="form-group">
+									<label for="login-password">Password</label>
+									<input type="password" id="login-password" placeholder="Enter your password" required>
+								</div>
+
+								<div class="checkbox-group">
+									<input type="checkbox" id="remember-me">
+									<label for="remember-me">Remember me</label>
+								</div>
+
+								<button type="submit" class="auth-btn">Sign In</button>
+
+								<div class="auth-footer">
+									<p>Don't have an account? <a href="#" class="switch-tab" data-tab="register">Register here</a></p>
+									<p><a href="#">Forgot your password?</a></p>
+								</div>
+							</form>
+
+							<!-- REGISTER FORM -->
+							<form id="registerForm" class="auth-form">
+								<h2 class="auth-title">Create Account</h2>
+								<p class="auth-subtitle">Join us today - Choose your account type</p>
+
+								<!-- Account Type Selection -->
+								<div class="reg-type-selector">
+									<div class="reg-type-option active" data-type="customer">
+										<div class="reg-type-icon">
+											<i class="bi bi-person-check"></i>
+										</div>
+										<div class="reg-type-title">Customer</div>
+									</div>
+									<div class="reg-type-option" data-type="provider">
+										<div class="reg-type-icon">
+											<i class="bi bi-briefcase"></i>
+										</div>
+										<div class="reg-type-title">Service Provider</div>
+									</div>
+								</div>
+
+								<!-- Registration Forms -->
+								<div class="reg-forms-wrapper">
+									<!-- CUSTOMER REGISTRATION -->
+									<div id="customerForm" class="reg-form active">
+										<div class="form-group">
+											<label for="customer-fullname">Full Name</label>
+											<input type="text" id="customer-fullname" placeholder="Enter your full name" required>
+										</div>
+
+										<div class="form-group">
+											<label for="customer-email">Email Address</label>
+											<input type="email" id="customer-email" placeholder="Enter your email" required>
+										</div>
+
+										<div class="form-group">
+											<label for="customer-phone">Phone Number</label>
+											<input type="tel" id="customer-phone" placeholder="Enter your phone number" required>
+										</div>
+
+										<div class="form-group">
+											<label for="customer-pettype">Type of Pet You Have</label>
+											<select id="customer-pettype" required>
+												<option value="">Select pet type</option>
+												<option value="dog">Dog</option>
+												<option value="cat">Cat</option>
+												<option value="rabbit">Rabbit</option>
+												<option value="bird">Bird</option>
+												<option value="other">Other</option>
+											</select>
+										</div>
+
+										<div class="form-group">
+											<label for="customer-address">Address</label>
+											<input type="text" id="customer-address" placeholder="Enter your address" required>
+										</div>
+
+										<div class="form-group">
+											<label for="customer-password">Password</label>
+											<input type="password" id="customer-password" placeholder="Create a password" required>
+										</div>
+
+										<div class="form-group">
+											<label for="customer-confirm-password">Confirm Password</label>
+											<input type="password" id="customer-confirm-password" placeholder="Confirm your password" required>
+										</div>
+
+										<div class="checkbox-group">
+											<input type="checkbox" id="customer-terms" required>
+											<label for="customer-terms">I agree to the Terms & Conditions and Privacy Policy</label>
+										</div>
+
+										<button type="submit" class="auth-btn">Create Customer Account</button>
+									</div>
+
+									<!-- SERVICE PROVIDER REGISTRATION -->
+									<div id="providerForm" class="reg-form">
+										<div class="form-group">
+											<label for="provider-fullname">Full Name</label>
+											<input type="text" id="provider-fullname" placeholder="Enter your full name" required>
+										</div>
+
+										<div class="form-group">
+											<label for="provider-businessname">Business Name</label>
+											<input type="text" id="provider-businessname" placeholder="Enter your business name" required>
+										</div>
+
+										<div class="form-group">
+											<label for="provider-email">Email Address</label>
+											<input type="email" id="provider-email" placeholder="Enter your email" required>
+										</div>
+
+										<div class="form-group">
+											<label for="provider-phone">Phone Number</label>
+											<input type="tel" id="provider-phone" placeholder="Enter your phone number" required>
+										</div>
+
+										<div class="form-group">
+											<label for="provider-servicetype">Service Type</label>
+											<select id="provider-servicetype" required>
+												<option value="">Select service type</option>
+												<option value="grooming">Grooming</option>
+												<option value="training">Training</option>
+												<option value="boarding">Boarding</option>
+												<option value="veterinary">Veterinary</option>
+												<option value="daycare">Day Care</option>
+												<option value="other">Other</option>
+											</select>
+										</div>
+
+										<div class="form-group">
+											<label for="provider-experience">Years of Experience</label>
+											<input type="number" id="provider-experience" placeholder="Enter years of experience" min="0" max="50" required>
+										</div>
+
+										<div class="form-group">
+											<label for="provider-address">Business Address</label>
+											<input type="text" id="provider-address" placeholder="Enter your business address" required>
+										</div>
+
+										<div class="form-group">
+											<label for="provider-license">License/Certification Number</label>
+											<input type="text" id="provider-license" placeholder="Enter your license number" required>
+										</div>
+
+										<div class="form-group">
+											<label for="provider-description">Service Description</label>
+											<textarea id="provider-description" placeholder="Describe your services..." required></textarea>
+										</div>
+
+										<div class="form-group">
+											<label for="provider-password">Password</label>
+											<input type="password" id="provider-password" placeholder="Create a password" required>
+										</div>
+
+										<div class="form-group">
+											<label for="provider-confirm-password">Confirm Password</label>
+											<input type="password" id="provider-confirm-password" placeholder="Confirm your password" required>
+										</div>
+
+										<div class="checkbox-group">
+											<input type="checkbox" id="provider-terms" required>
+											<label for="provider-terms">I agree to the Terms & Conditions and Privacy Policy</label>
+										</div>
+
+										<button type="submit" class="auth-btn">Create Provider Account</button>
+									</div>
+								</div>
+
+								<div class="auth-footer" style="margin-top: 20px;">
+									<p>Already have an account? <a href="#" class="switch-tab" data-tab="login">Login here</a></p>
+								</div>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!-- auth-section end -->
+</main> *@
+
+
+@model PetCareManagement.MVC.ViewModels.Auth.AuthPageVM
+@using PetCareManagement.Domain.Entities.Enums
+@using PetCareManagement.Domain.Entities
+
+@{
+    ViewData["Title"] = "Login / Register";
+    var activeTab = TempData["ActiveTab"]?.ToString() ?? "login";
+    var activeReg = TempData["ActiveRegType"]?.ToString() ?? "customer";
+}
+
+<main>
+    <!-- auth-section start -->
+    <section class="auth-section pt-80 pb-140">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="auth-wrapper">
+
+                        @* ── Global uğur mesajı ───────────────────────────────── *@
+                        @if (TempData["SuccessMessage"] is string success)
+                        {
+                            <div class="alert alert-success">@success</div>
+                        }
+
+                        @* ── Tab navigation ──────────────────────────────────── *@
+                        <div class="auth-tabs">
+                            <button class="auth-tab-btn @(activeTab == "login" ? "active" : "")"
+                                    data-tab="login">
+                                <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                            </button>
+                            <button class="auth-tab-btn @(activeTab == "register" ? "active" : "")"
+                                    data-tab="register">
+                                <i class="bi bi-person-plus me-2"></i>Register
+                            </button>
+                        </div>
+
+                        <div class="auth-content">
+
+                            @* ═══════════════ LOGIN FORM ════════════════════════ *@
+                            <form id="loginForm"
+                                  class="auth-form @(activeTab == "login" ? "active" : "")"
+                                  asp-controller="Auth" asp-action="Login"
+                                  method="post">
+                                @Html.AntiForgeryToken()
+
+                                <h2 class="auth-title">Welcome Back</h2>
+                                <p class="auth-subtitle">Sign in to your account to continue</p>
+
+                                @* API-dən gələn xəta *@
+                                @if (ViewBag.LoginError is string loginErr)
+                                {
+                                    <div class="alert alert-danger">@loginErr</div>
+                                }
+
+                                <div class="form-group">
+                                    <label asp-for="LoginVM.Email">Email Address</label>
+                                    <input asp-for="LoginVM.Email"
+                                           placeholder="Enter your email" />
+                                    <span asp-validation-for="LoginVM.Email"
+                                          class="text-danger small"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label asp-for="LoginVM.Password">Password</label>
+                                    <input asp-for="LoginVM.Password"
+                                           type="password"
+                                           placeholder="Enter your password" />
+                                    <span asp-validation-for="LoginVM.Password"
+                                          class="text-danger small"></span>
+                                </div>
+
+                                <div class="checkbox-group">
+                                    <input asp-for="LoginVM.RememberMe" />
+                                    <label asp-for="LoginVM.RememberMe">Remember me</label>
+                                </div>
+
+                                <button type="submit" class="auth-btn">Sign In</button>
+
+                                <div class="auth-footer">
+                                    <p>
+                                        Don't have an account?
+                                        <a href="#" class="switch-tab" data-tab="register">Register here</a>
+                                    </p>
+                                    <p>
+                                        <a asp-controller="Auth" asp-action="ForgotPassword">
+                                            Forgot your password?
+                                        </a>
+                                    </p>
+                                </div>
+                            </form>
+
+                            @* ═══════════════ REGISTER WRAPPER ══════════════════ *@
+                            <div id="registerForm"
+                                 class="auth-form @(activeTab == "register" ? "active" : "")">
+
+                                <h2 class="auth-title">Create Account</h2>
+                                <p class="auth-subtitle">Join us today — Choose your account type</p>
+
+                                @* Account type seçimi *@
+                                <div class="reg-type-selector">
+                                    <div class="reg-type-option @(activeReg == "customer" ? "active" : "")"
+                                         data-type="customer">
+                                        <div class="reg-type-icon">
+                                            <i class="bi bi-person-check"></i>
+                                        </div>
+                                        <div class="reg-type-title">Customer</div>
+                                    </div>
+                                    <div class="reg-type-option @(activeReg == "provider" ? "active" : "")"
+                                         data-type="provider">
+                                        <div class="reg-type-icon">
+                                            <i class="bi bi-briefcase"></i>
+                                        </div>
+                                        <div class="reg-type-title">Service Provider</div>
+                                    </div>
+                                </div>
+
+                                <div class="reg-forms-wrapper">
+
+                                    @* ─── CUSTOMER FORM ─────────────────────── *@
+                                    <form id="customerForm"
+                                          class="reg-form @(activeReg == "customer" ? "active" : "")"
+                                          asp-controller="Auth" asp-action="RegisterCustomer"
+                                          method="post" enctype="multipart/form-data">
+                                        @Html.AntiForgeryToken()
+
+                                        @if (ViewBag.RegisterCustomerError is string custErr)
+                                        {
+                                            <div class="alert alert-danger">@custErr</div>
+                                        }
+
+                                        <div class="form-group">
+                                            <label asp-for="RegisterCustomerVM.Name">First Name</label>
+                                            <input asp-for="RegisterCustomerVM.Name"
+                                                   placeholder="Enter your first name" />
+                                            <span asp-validation-for="RegisterCustomerVM.Name"
+                                                  class="text-danger small"></span>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label asp-for="RegisterCustomerVM.Surname">Last Name</label>
+                                            <input asp-for="RegisterCustomerVM.Surname"
+                                                   placeholder="Enter your last name" />
+                                            <span asp-validation-for="RegisterCustomerVM.Surname"
+                                                  class="text-danger small"></span>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label asp-for="RegisterCustomerVM.Email">Email Address</label>
+                                            <input asp-for="RegisterCustomerVM.Email"
+                                                   placeholder="Enter your email" />
+                                            <span asp-validation-for="RegisterCustomerVM.Email"
+                                                  class="text-danger small"></span>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label asp-for="RegisterCustomerVM.UserName">Username</label>
+                                            <input asp-for="RegisterCustomerVM.UserName"
+                                                   placeholder="Choose a username" />
+                                            <span asp-validation-for="RegisterCustomerVM.UserName"
+                                                  class="text-danger small"></span>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label asp-for="RegisterCustomerVM.PhoneNumber">Phone Number</label>
+                                            <input asp-for="RegisterCustomerVM.PhoneNumber"
+                                                   placeholder="e.g. +994501234567" />
+                                            <span asp-validation-for="RegisterCustomerVM.PhoneNumber"
+                                                  class="text-danger small"></span>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label asp-for="RegisterCustomerVM.Gender">Gender</label>
+                                            <select asp-for="RegisterCustomerVM.Gender"
+                                                    asp-items="Html.GetEnumSelectList<Gender>()">
+                                                <option value="">Select gender</option>
+                                            </select>
+                                            <span asp-validation-for="RegisterCustomerVM.Gender"
+                                                  class="text-danger small"></span>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label asp-for="RegisterCustomerVM.Age">Age</label>
+                                            <input asp-for="RegisterCustomerVM.Age"
+                                                   type="number" min="18" max="100"
+                                                   placeholder="Enter your age" />
+                                            <span asp-validation-for="RegisterCustomerVM.Age"
+                                                  class="text-danger small"></span>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label asp-for="RegisterCustomerVM.Image">
+                                                Profile Photo (optional)
+                                            </label>
+                                            <input asp-for="RegisterCustomerVM.Image"
+                                                   type="file" accept="image/*" />
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label asp-for="RegisterCustomerVM.Password">Password</label>
+                                            <input asp-for="RegisterCustomerVM.Password"
+                                                   type="password"
+                                                   placeholder="Create a password" />
+                                            <span asp-validation-for="RegisterCustomerVM.Password"
+                                                  class="text-danger small"></span>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label asp-for="RegisterCustomerVM.ConfirmPassword">
+                                                Confirm Password
+                                            </label>
+                                            <input asp-for="RegisterCustomerVM.ConfirmPassword"
+                                                   type="password"
+                                                   placeholder="Confirm your password" />
+                                            <span asp-validation-for="RegisterCustomerVM.ConfirmPassword"
+                                                  class="text-danger small"></span>
+                                        </div>
+
+                                        <button type="submit" class="auth-btn">
+                                            Create Customer Account
+                                        </button>
+                                    </form>
+
+                                    @* ─── SERVICE PROVIDER FORM ─────────────── *@
+                                    <form id="providerForm"
+                                          class="reg-form @(activeReg == "provider" ? "active" : "")"
+                                          asp-controller="Auth" asp-action="RegisterServiceProvider"
+                                          method="post" enctype="multipart/form-data">
+                                        @Html.AntiForgeryToken()
+
+                                        @if (ViewBag.RegisterProviderError is string provErr)
+                                        {
+                                            <div class="alert alert-danger">@provErr</div>
+                                        }
+
+                                        <div class="form-group">
+                                            <label asp-for="RegisterServiceProviderVM.Name">First Name</label>
+                                            <input asp-for="RegisterServiceProviderVM.Name"
+                                                   placeholder="Enter your first name" />
+                                            <span asp-validation-for="RegisterServiceProviderVM.Name"
+                                                  class="text-danger small"></span>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label asp-for="RegisterServiceProviderVM.Surname">Last Name</label>
+                                            <input asp-for="RegisterServiceProviderVM.Surname"
+                                                   placeholder="Enter your last name" />
+                                            <span asp-validation-for="RegisterServiceProviderVM.Surname"
+                                                  class="text-danger small"></span>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label asp-for="RegisterServiceProviderVM.Email">Email Address</label>
+                                            <input asp-for="RegisterServiceProviderVM.Email"
+                                                   placeholder="Enter your email" />
+                                            <span asp-validation-for="RegisterServiceProviderVM.Email"
+                                                  class="text-danger small"></span>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label asp-for="RegisterServiceProviderVM.UserName">Username</label>
+                                            <input asp-for="RegisterServiceProviderVM.UserName"
+                                                   placeholder="Choose a username" />
+                                            <span asp-validation-for="RegisterServiceProviderVM.UserName"
+                                                  class="text-danger small"></span>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label asp-for="RegisterServiceProviderVM.PhoneNumber">
+                                                Phone Number
+                                            </label>
+                                            <input asp-for="RegisterServiceProviderVM.PhoneNumber"
+                                                   placeholder="e.g. +994501234567" />
+                                            <span asp-validation-for="RegisterServiceProviderVM.PhoneNumber"
+                                                  class="text-danger small"></span>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label asp-for="RegisterServiceProviderVM.Gender">Gender</label>
+                                            <select asp-for="RegisterServiceProviderVM.Gender"
+                                                    asp-items="Html.GetEnumSelectList<Gender>()">
+                                                <option value="">Select gender</option>
+                                            </select>
+                                            <span asp-validation-for="RegisterServiceProviderVM.Gender"
+                                                  class="text-danger small"></span>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label asp-for="RegisterServiceProviderVM.Age">Age</label>
+                                            <input asp-for="RegisterServiceProviderVM.Age"
+                                                   type="number" min="18" max="100"
+                                                   placeholder="Enter your age" />
+                                            <span asp-validation-for="RegisterServiceProviderVM.Age"
+                                                  class="text-danger small"></span>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label asp-for="RegisterServiceProviderVM.Image">
+                                                Profile Photo (optional)
+                                            </label>
+                                            <input asp-for="RegisterServiceProviderVM.Image"
+                                                   type="file" accept="image/*" />
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label asp-for="RegisterServiceProviderVM.RegistrationCode">
+                                                Registration Code
+                                            </label>
+                                            <input asp-for="RegisterServiceProviderVM.RegistrationCode"
+                                                   placeholder="Enter your registration code" />
+                                            <span asp-validation-for="RegisterServiceProviderVM.RegistrationCode"
+                                                  class="text-danger small"></span>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label asp-for="RegisterServiceProviderVM.ProviderType">
+                                                Service Type
+                                            </label>
+                                            <select asp-for="RegisterServiceProviderVM.ProviderType"
+                                                    asp-items="Html.GetEnumSelectList<ServiceProviderType>()">
+                                                <option value="">Select service type</option>
+                                            </select>
+                                            <span asp-validation-for="RegisterServiceProviderVM.ProviderType"
+                                                  class="text-danger small"></span>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label asp-for="RegisterServiceProviderVM.ExperienceYears">
+                                                Years of Experience
+                                            </label>
+                                            <input asp-for="RegisterServiceProviderVM.ExperienceYears"
+                                                   type="number" min="0" max="50"
+                                                   placeholder="Enter years of experience" />
+                                            <span asp-validation-for="RegisterServiceProviderVM.ExperienceYears"
+                                                  class="text-danger small"></span>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label asp-for="RegisterServiceProviderVM.Info">
+                                                About / Info (optional)
+                                            </label>
+                                            <textarea asp-for="RegisterServiceProviderVM.Info"
+                                                      placeholder="Describe your services..."></textarea>
+                                            <span asp-validation-for="RegisterServiceProviderVM.Info"
+                                                  class="text-danger small"></span>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label asp-for="RegisterServiceProviderVM.Password">Password</label>
+                                            <input asp-for="RegisterServiceProviderVM.Password"
+                                                   type="password"
+                                                   placeholder="Create a password" />
+                                            <span asp-validation-for="RegisterServiceProviderVM.Password"
+                                                  class="text-danger small"></span>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label asp-for="RegisterServiceProviderVM.ConfirmPassword">
+                                                Confirm Password
+                                            </label>
+                                            <input asp-for="RegisterServiceProviderVM.ConfirmPassword"
+                                                   type="password"
+                                                   placeholder="Confirm your password" />
+                                            <span asp-validation-for="RegisterServiceProviderVM.ConfirmPassword"
+                                                  class="text-danger small"></span>
+                                        </div>
+
+                                        <button type="submit" class="auth-btn">
+                                            Create Provider Account
+                                        </button>
+                                    </form>
+
+                                </div><!-- /reg-forms-wrapper -->
+
+                                <div class="auth-footer" style="margin-top: 20px;">
+                                    <p>
+                                        Already have an account?
+                                        <a href="#" class="switch-tab" data-tab="login">Login here</a>
+                                    </p>
+                                </div>
+                            </div><!-- /registerForm -->
+
+                        </div><!-- /auth-content -->
+                    </div><!-- /auth-wrapper -->
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- auth-section end -->
+</main>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

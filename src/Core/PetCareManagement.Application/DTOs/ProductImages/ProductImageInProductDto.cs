@@ -1,0 +1,14 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace PetCareManagement.Application.DTOs
+{
+    public record ProductImageInProductDto(
+        long Id,
+        string ImageName,
+        bool IsPrimary);
+}
+    

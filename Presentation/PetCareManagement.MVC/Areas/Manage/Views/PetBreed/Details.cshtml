@@ -1,0 +1,19 @@
+﻿@model BreedDetailsVM
+
+<div class="row">
+    <div class="col-12 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Breed Details</h4>
+                <dl class="row">
+                    <dt class="col-sm-3">Name</dt>
+                    <dd class="col-sm-9">@Model.Name</dd>
+                    <dt class="col-sm-3">Species</dt>
+                    <dd class="col-sm-9">@Model.PetSpeciesName</dd>
+                </dl>
+                <a asp-action="Index" class="btn btn-light">Back</a>
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+            </div>
+        </div>
+    </div>
+</div>
